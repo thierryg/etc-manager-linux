@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Etc Manager
+GenericName=System Configuration History
+Comment=See, explain and revert the changes made in /etc
+Exec=etc-manager
+Icon=etc-manager
+Terminal=false
+Categories=System;Monitor;Qt;
+Keywords=etc;configuration;history;git;audit;diff;revert;restore;
+StartupNotify=true
+StartupWMClass=etc-manager
+Actions=timeline;
+
+[Desktop Action timeline]
+Name=Timeline
+Exec=etc-manager --page timeline

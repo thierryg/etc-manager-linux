@@ -1,0 +1,36 @@
+[Unit]
+Description=Etc Manager, history of the changes in /etc
+Documentation=https://github.com/thierryg/etc-manager-linux
+After=local-fs.target dbus.service
+
+[Service]
+Type=dbus
+BusName=io.github.thierryg.EtcManager1
+# File names are UTF-8, whatever the language of the system.
+Environment=LC_ALL=C.UTF-8
+ExecStart=@ETCMGR_DAEMON_PATH@
+Restart=on-failure
+RestartSec=5
+# The first snapshot of a slow disk can take time.
+TimeoutStartSec=10min
+Nice=5
+IOSchedulingClass=idle
+
+# The service writes in the monitored directories, so the file system stays
+# writable. Everything else that it does not use is closed.
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_SYS_PTRACE CAP_DAC_READ_SEARCH CAP_DAC_OVERRIDE CAP_CHOWN CAP_FOWNER CAP_FSETID CAP_SETFCAP
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+PrivateNetwork=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

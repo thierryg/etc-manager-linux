@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.thierryg.etc-manager</id>
+  <name>Etc Manager</name>
+  <summary>See, explain and revert the changes made in /etc</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer_name>Thierry GAYET</developer_name>
+  <description>
+    <p>
+      Etc Manager records every change of the system configuration in a Git
+      repository. The timeline shows when a file changed, which user and
+      process changed it, and the exact lines. Any change can be reverted,
+      compared in Meld or KDiff3, or saved as a patch.
+    </p>
+  </description>
+  <launchable type="desktop-id">etc-manager.desktop</launchable>
+  <url type="homepage">https://github.com/thierryg/etc-manager-linux</url>
+  <provides>
+    <binary>etc-manager</binary>
+    <binary>etc-manager-cli</binary>
+  </provides>
+  <releases>
+    <release version="1.0.0" date="2026-12-26"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

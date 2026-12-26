@@ -1,0 +1,15 @@
+#!/sbin/openrc-run
+# Etc Manager, history of the changes in /etc
+
+name="Etc Manager"
+description="Records the changes of /etc and of other directories"
+supervisor="supervise-daemon"
+command="@ETCMGR_DAEMON_PATH@"
+umask=077
+# File names are UTF-8, whatever the language of the system.
+export LC_ALL=C.UTF-8
+
+depend() {
+	need localmount dbus
+	after bootmisc
+}

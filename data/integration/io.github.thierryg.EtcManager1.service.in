@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=io.github.thierryg.EtcManager1
+Exec=@ETCMGR_DAEMON_PATH@
+User=root
+SystemdService=etc-managerd.service
